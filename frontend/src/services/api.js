@@ -1,5 +1,13 @@
-export const API_BASE_URL = 'https://techlab-6vnh.onrender.com'; 
-const API_URL = 'https://techlab-6vnh.onrender.com';
+// Por padrão as chamadas são relativas ao próprio host que serviu a página.
+// Isso é o que permite o app rodar localmente e ser acessado por outros PCs
+// da rede sem nenhuma configuração: o backend serve a interface e a API na
+// mesma porta, então "relativo" já aponta pro lugar certo em qualquer PC.
+// Em desenvolvimento (`npm run dev`), o proxy do Vite (vite.config.js)
+// encaminha essas mesmas chamadas para o backend local na porta 8000.
+// Só é preciso definir VITE_API_URL se a interface for hospedada separada
+// do backend (ex.: voltar a usar Vercel + Render).
+export const API_BASE_URL = import.meta.env.VITE_API_URL || '';
+const API_URL = API_BASE_URL;
 
 // ==============================
 // CORREÇÃO: FUNÇÃO EXCLUSIVA PARA LOGIN
